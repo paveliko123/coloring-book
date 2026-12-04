@@ -46,9 +46,9 @@ h1{margin:0;font-size:clamp(32px,5vw,54px);letter-spacing:.5px;
 .case{width:min(1100px,100%);padding:20px 18px 0;border-radius:22px 22px 10px 10px;
   background:linear-gradient(180deg,#8d5d3d,#6f462c);box-shadow:inset 0 0 0 10px #9c6a47,inset 0 14px 30px rgba(0,0,0,.35),0 18px 40px rgba(80,50,30,.25)}
 #books{display:flex;flex-wrap:wrap;justify-content:center}
-.slot{flex:0 0 20%;padding:0 4px;display:flex;justify-content:center;align-items:flex-end;border-bottom:16px solid var(--wood);
+.slot{flex:0 0 16.6667%;padding:0 4px;display:flex;justify-content:center;align-items:flex-end;border-bottom:16px solid var(--wood);
   box-shadow:0 10px 0 -2px var(--wood2);margin-bottom:20px}
-.book{--bw:clamp(100px,min(15vw,18.5vh),168px);position:relative;width:var(--bw);height:calc(var(--bw)*1.42);border:none;cursor:pointer;padding:10px 8px 10px 14px;
+.book{--bw:clamp(100px,min(14vw,18.5vh),168px);position:relative;width:var(--bw);height:calc(var(--bw)*1.42);border:none;cursor:pointer;padding:10px 8px 10px 14px;
   border-radius:6px 14px 14px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;
   background:linear-gradient(90deg,rgba(0,0,0,.22) 0 7%,rgba(255,255,255,.25) 7% 9%,transparent 9%),
              linear-gradient(160deg,rgba(255,255,255,.28),transparent 50%),var(--c);
@@ -58,7 +58,7 @@ h1{margin:0;font-size:clamp(32px,5vw,54px);letter-spacing:.5px;
 .book:focus-visible{outline:4px solid #fff7d6;outline-offset:3px}
 .bt{font-size:clamp(15px,1.7vw,20px);font-weight:800;color:#fff;text-shadow:0 2px 2px rgba(0,0,0,.25);line-height:1.1}
 .win{width:88%;aspect-ratio:1;background:#fffdf7;border-radius:10px;padding:4%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
-.win svg{width:100%;height:100%;display:block}
+.win svg,.win canvas{width:100%;height:100%;display:block}
 .win.empty::after{content:"";width:40%;height:40%;border-radius:50%;background:#efe3cc}
 .prog{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:100%}
 .prog i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
@@ -110,7 +110,7 @@ h1{margin:0;font-size:clamp(32px,5vw,54px);letter-spacing:.5px;
 .thumb{width:100%;height:100%;max-height:100%;aspect-ratio:1;border:none;background:#fffdf7;border-radius:12px;padding:3%;
   cursor:pointer;box-shadow:0 2px 10px rgba(58,46,40,.12);transition:transform .25s}
 .thumb:hover{transform:scale(1.02)}
-.thumb svg{width:100%;height:100%;display:block}
+.thumb svg,.thumb canvas{width:100%;height:100%;display:block}
 .thumb.hid{cursor:default;background:#fbf3e3}
 .thumb.hid:hover{transform:none}
 .thumb.reveal{animation:reveal 1.3s ease}
@@ -127,22 +127,38 @@ h1{margin:0;font-size:clamp(32px,5vw,54px);letter-spacing:.5px;
 .sheet{width:min(100cqw,100cqh);aspect-ratio:1;background:#fffdf7;border-radius:18px;padding:2.2%;
   box-shadow:0 2px 0 #eadcc2,0 16px 34px rgba(70,45,25,.18);animation:fadeIn .5s ease}
 .sheet svg{width:100%;height:100%;display:block;touch-action:manipulation}
+/* the drawing page: two canvas layers (color under, lines and stickers on top), one finger draws */
+.dwrap{position:relative;width:100%;height:100%}
+.dwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .big .sh{cursor:pointer}
 .side{width:var(--sideW,380px);flex:none;display:flex;flex-direction:column;gap:10px;min-height:0}
 .cbar{display:flex;align-items:center;gap:10px}
 .cbar h2{margin:0;font-size:22px;color:#8a5a44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.palette{flex:1 1 0;min-height:0;background:rgba(255,250,240,.85);border-radius:18px;padding:10px;
+.palette{flex:1 1 0;min-height:0;background:rgba(255,250,240,.85);border-radius:18px;padding:8px 10px;
   box-shadow:0 10px 24px rgba(70,45,25,.12);display:flex;flex-direction:column;gap:6px;overflow:hidden}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .acts .btn{padding:0 10px;font-size:16px}
 .now{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
-#nowSw{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(58,46,40,.25);transition:background .25s;flex:none}
+#nowSw{width:34px;height:34px;border-radius:50%;overflow:hidden;display:block;box-shadow:inset 0 0 0 3px rgba(58,46,40,.25);transition:background .25s;flex:none}
 #sw{display:grid;grid-template-columns:repeat(var(--cols,6),var(--sz,48px));gap:var(--gap,8px);justify-content:center;align-content:start}
 .swatch{width:var(--sz,48px);height:var(--sz,48px);padding:0;border:none;background:transparent;cursor:pointer;display:grid;place-items:center}
 .swatch i{display:block;width:100%;height:100%;border-radius:50%;
   box-shadow:inset 0 0 0 2px rgba(58,46,40,.18),0 2px 4px rgba(0,0,0,.12);transition:transform .15s,box-shadow .2s}
 .swatch:hover i{transform:scale(1.06)}
 .swatch.sel i{box-shadow:0 0 0 2px #fffdf7,0 0 0 4px #8a5a44,0 4px 8px rgba(0,0,0,.2)}
+#pat{display:grid;grid-template-columns:repeat(7,var(--sz,48px));gap:var(--gap,8px);justify-content:center;flex:none}
+/* the drawing tools, the sticker tray and its size row take swatch-sized buttons */
+#tools{display:none;grid-template-columns:repeat(5,var(--sz,48px));gap:var(--gap,8px);justify-content:center;flex:none}
+#sColor.draw #tools{display:grid}
+#tray{display:grid;grid-template-columns:repeat(var(--cols,6),var(--sz,48px));gap:var(--gap,8px);justify-content:center;align-content:start}
+#sizes{display:grid;grid-template-columns:repeat(3,var(--sz,48px));gap:var(--gap,8px);justify-content:center;flex:none}
+.tool i,.szb i{background:#fffaf0;color:#5a3d2c;display:grid;place-items:center}
+.tool svg{width:62%;height:62%;display:block}
+.szb svg{width:76%;height:76%;display:block}
+.stk i{background:#fffaf0;display:grid;place-items:center;overflow:hidden}
+.stk canvas{width:90%;height:90%;display:block}
+.pbtn i{background:#f8ecd8;overflow:hidden}
+.pbtn svg,#nowSw svg{width:100%;height:100%;display:block}
 .swatch.rainbow i{background:conic-gradient(#e84a4a,#f59a3c,#f6d84a,#6fc46f,#4aa3e0,#6c6ccf,#a96bd1,#e84a4a)}
 .swatch.eraser i{background:#fffdf7;position:relative;overflow:hidden}
 .swatch.eraser i::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:4px;background:#d9705f;transform:rotate(-45deg)}
@@ -155,7 +171,7 @@ h1{margin:0;font-size:clamp(32px,5vw,54px);letter-spacing:.5px;
   box-shadow:0 2px 0 rgba(58,46,40,.15),0 8px 18px rgba(58,46,40,.12);transition:transform .2s;font-weight:700;min-height:48px}
 .wallItem:hover{transform:translateY(-3px) rotate(-.6deg)}
 .wallItem .pw{width:100%;aspect-ratio:1;background:#fffdf7;border-radius:10px;padding:3%}
-.wallItem svg{width:100%;height:100%;display:block}
+.wallItem svg,.wallItem canvas{width:100%;height:100%;display:block}
 .wallItem small{font-weight:600;opacity:.65}
 .empty{grid-column:1/-1;text-align:center;font-size:20px;opacity:.75;margin-top:40px}
 
@@ -185,15 +201,15 @@ h1{margin:0;font-size:clamp(32px,5vw,54px);letter-spacing:.5px;
 @keyframes spk{0%{transform:scale(0) rotate(0);opacity:0}30%{transform:scale(1.25) rotate(90deg);opacity:1}100%{transform:translateY(-24px) scale(0) rotate(200deg);opacity:0}}
 
 /* ---------- portrait tablet and narrow screens ---------- */
-@media (max-width:760px),(orientation:portrait) and (max-width:1100px){
+@media (max-width:760px) and (not ((orientation:landscape) and (max-height:500px) and (min-width:640px))),(orientation:portrait) and (max-width:1100px){
   .cmain{flex-direction:column;gap:10px}
   .side{display:contents}
   .cbar{order:0}
   .stage{order:1;width:100%}
-  .palette{order:2;flex:none;flex-direction:row;align-items:center;padding:8px}
+  .palette{order:2;flex:none;flex-direction:column;align-items:stretch;padding:8px}
   .acts{order:3;grid-template-columns:repeat(4,1fr)}
   .now{display:none}
-  #sw{flex:1;min-width:0}
+  #sw{flex:none;min-width:0}
   .open{flex-direction:column;height:auto;min-height:0}
   .pl{border-radius:12px 12px 0 0;background:var(--paper);padding:14px}
   .pr{border-radius:0 0 12px 12px;background:linear-gradient(180deg,#e9d7b8,var(--paper) 8%);transform-origin:top center}
@@ -201,6 +217,18 @@ h1{margin:0;font-size:clamp(32px,5vw,54px);letter-spacing:.5px;
   .nav{width:52px;height:52px}
   .spread{align-items:center}
 }
+/* short landscape (a phone on its side): the tool buttons share one row and the "Your color" display is hidden, so all 38 swatches and the pattern row fit */
+@media (orientation:landscape) and (max-height:500px) and (min-width:640px){
+  #sColor{padding:8px 12px}
+  .cmain{gap:12px}
+  .side{gap:8px}
+  .now{display:none}
+  .palette{padding:6px 8px}
+  .acts{grid-template-columns:repeat(4,1fr);gap:6px}
+  .acts .btn{font-size:14px;padding:0 4px;flex-direction:column;gap:2px;min-height:56px}
+}
+@media (min-width:768px) and (max-width:799px){ .slot{padding:0 2px} }   /* the books and their gaps just fit six across at 768 px */
+@media (max-width:767px){ .slot{flex-basis:20%} }   /* 11 books: six to a row down to a portrait tablet (768 px), five on a narrower one (D-12) */
 @media (max-width:640px){ .slot{flex-basis:33.333%} }
 @media (max-width:420px){ .slot{flex-basis:50%} }
 @media (max-width:520px){

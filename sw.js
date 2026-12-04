@@ -1,11 +1,15 @@
 /* Offline support. VERSION is written by scripts/stamp-version.mjs from the site files (never edit it by hand). */
-const VERSION = 've57197be210e';
+const VERSION = 'v52819f6f096f';
 const CACHE = 'my-coloring-book-' + VERSION;
 const FILES = [
   './',
   'index.html',
   'css/app.css',
   'js/draw.js',
+  'js/fills.js',
+  'js/bucket.js',
+  'js/stickers.js',
+  'js/drawbook.js',
   'js/app.js',
   'js/books/kept.js',
   'js/books/animals.js',
@@ -49,9 +53,19 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k.indexOf('my-coloring-book-') === 0 && k !== CACHE; })
-      .map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+    var old = keys.filter(function (k) { return k.indexOf('my-coloring-book-') === 0 && k !== CACHE; });
+    return Promise.all(old.map(function (k) { return caches.delete(k); })).then(function () { return old.length > 0; });
+  }).then(function (updating) {
+    /* A-41: when an update takes over (an older cache existed), pages already open are reloaded once, so an old copy cannot stay
+       open long enough to erase drawings it does not know about or drop new fill codes. A first install reloads nothing. */
+    return self.clients.claim().then(function () {
+      if (!updating) return;
+      return self.clients.matchAll({ type: 'window' }).then(function (open) {
+        /* each page saves its own drawing and then reloads itself (the worker never navigates a page, so nothing unsaved is cut off) */
+        open.forEach(function (c) { try { c.postMessage({ type: 'cb-update' }); } catch (e) { /* the page is gone */ } });
+      });
+    });
+  }));
 });
 
 self.addEventListener('fetch', function (e) {
